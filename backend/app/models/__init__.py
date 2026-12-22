@@ -3,6 +3,7 @@ from app.models.company import Company
 from app.models.user import User
 from app.models.department import Department
 from app.models.ticket import Ticket, TicketStatus, TicketPriority
+from app.models.ticket_message import TicketMessage, MessageType
 __all__ = [
     "Base",
     "Company",
@@ -10,5 +11,7 @@ __all__ = [
     "Department",
     "Ticket",
     "TicketStatus",
-    "TicketPriority"
+    "TicketPriority",
+    "TicketMessage",
+    "MessageType"
 ]

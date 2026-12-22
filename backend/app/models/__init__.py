@@ -4,6 +4,7 @@ from app.models.user import User
 from app.models.department import Department
 from app.models.ticket import Ticket, TicketStatus, TicketPriority
 from app.models.ticket_message import TicketMessage, MessageType
+from app.models.ai_analysis import AIAnalysis
 __all__ = [
     "Base",
     "Company",
@@ -13,5 +14,6 @@ __all__ = [
     "TicketStatus",
     "TicketPriority",
     "TicketMessage",
-    "MessageType"
+    "MessageType",
+    "AIAnalysis"
 ]

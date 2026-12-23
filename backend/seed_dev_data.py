@@ -30,6 +30,19 @@ def seed_database():
             role=UserRole.CUSTOMER
         )
         db.add(customer)
+        
+        
+        agent = User(
+            id=uuid.UUID("00000000-0000-0000-0000-000000000003"),
+            company_id=COMPANY_ID,
+            full_name="Test Support Agent",
+            email="agent@example.com",
+            hashed_password="dev-only-placeholder",
+            role=UserRole.AGENT
+        )
+
+        db.add(agent)
+        
 
         departments = [
             Department(

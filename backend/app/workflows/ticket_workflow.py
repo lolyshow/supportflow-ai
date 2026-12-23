@@ -8,7 +8,9 @@ from app.models.user import User
 
 from app.repositories.ai_analysis_repository import create_ai_analysis
 from app.services.ai_service import analyze_customer_message
-
+from app.models.ticket_message import MessageType
+from app.repositories.ticket_message_repository import create_ticket_message
+from app.services.acknowledgement_service import generate_acknowledgement
 
 def map_urgency_to_priority(urgency: str) -> TicketPriority:
     priority_mapping = {
@@ -81,11 +83,36 @@ async def process_customer_message(
         db.add(ticket)
         db.flush()
 
-        # 5. Save the AI analysis against the ticket.
+        # Save the original customer message.
+        create_ticket_message(
+            db=db,
+            ticket_id=ticket.id,
+            content=message,
+            message_type=MessageType.CUSTOMER,
+            sender_id=customer_id
+        )
+
+        # Save the AI analysis.
         ai_record = create_ai_analysis(
             db=db,
             ticket=ticket,
             analysis=analysis
+        )
+
+        # Generate an acknowledgement for the customer.
+        acknowledgement = await generate_acknowledgement(
+            customer_message=message,
+            department=department.name if department else None,
+            ticket_subject=ticket.subject,
+            priority=ticket.priority.value
+        )
+
+        # Save the AI acknowledgement.
+        create_ticket_message(
+            db=db,
+            ticket_id=ticket.id,
+            content=acknowledgement,
+            message_type=MessageType.AI
         )
 
         db.commit()
@@ -104,5 +131,6 @@ async def process_customer_message(
         "priority": ticket.priority.value,
         "department": department.name if department else None,
         "ai_analysis": analysis,
-        "ai_analysis_id": str(ai_record.id)
+        "ai_analysis_id": str(ai_record.id),
+        "acknowledgement": acknowledgement
     }

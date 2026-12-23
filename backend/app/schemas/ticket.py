@@ -16,3 +16,4 @@ class TicketCreateResponse(BaseModel):
     department: str | None
     ai_analysis: dict
     ai_analysis_id: uuid.UUID
+    acknowledgement: str
